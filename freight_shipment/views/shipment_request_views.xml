@@ -179,14 +179,13 @@
                 <filter string="My Shipments" name="filter_my_shipments"
                         domain="[('user_id', '=', uid)]"
                         invisible="1"/>
-                <group expand="0" string="Group By">
-                    <filter string="Status" name="group_by_state"
-                            context="{'group_by': 'state'}"/>
-                    <filter string="Shipment Type" name="group_by_type"
-                            context="{'group_by': 'shipment_type_id'}"/>
-                    <filter string="Customer" name="group_by_customer"
-                            context="{'group_by': 'customer_id'}"/>
-                </group>
+                <separator/>
+                <filter string="Status" name="group_by_state"
+                        context="{'group_by': 'state'}"/>
+                <filter string="Shipment Type" name="group_by_type"
+                        context="{'group_by': 'shipment_type_id'}"/>
+                <filter string="Customer" name="group_by_customer"
+                        context="{'group_by': 'customer_id'}"/>
             </search>
         </field>
     </record>

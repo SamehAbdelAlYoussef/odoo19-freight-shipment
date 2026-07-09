@@ -52,9 +52,8 @@
                 <field name="category"/>
                 <separator/>
                 <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
-                <group expand="0" string="Group By">
-                    <filter string="Category" name="group_by_category" context="{'group_by': 'category'}"/>
-                </group>
+                <separator/>
+                <filter string="Category" name="group_by_category" context="{'group_by': 'category'}"/>
             </search>
         </field>
     </record>
