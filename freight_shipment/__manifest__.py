@@ -19,7 +19,7 @@ Key Features:
 - Role-based security (Shipment User / Shipment Manager)
     """,
     'author': 'Sameh',
-    'website': 'https://github.com/sameh/odoo19-freight-shipment',
+    'website': 'https://noptechs.com/',
     'depends': ['base', 'mail'],
     'data': [
         'security/security.xml',

@@ -7,10 +7,17 @@
         <field name="sequence">100</field>
     </record>
 
+    <!-- Privilege for Freight Shipment groups (Odoo 19 uses privilege instead of category_id) -->
+    <record id="privilege_freight_shipment" model="res.groups.privilege">
+        <field name="name">Freight Shipment</field>
+        <field name="category_id" ref="module_category_freight_shipment"/>
+        <field name="sequence">100</field>
+    </record>
+
     <!-- Shipment User group -->
     <record id="group_shipment_user" model="res.groups">
         <field name="name">Shipment User</field>
-        <field name="category_id" ref="module_category_freight_shipment"/>
+        <field name="privilege_id" ref="privilege_freight_shipment"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
         <field name="comment">Can create, edit, and delete shipment requests and cargo items.
             Read-only access to shipment types.</field>
@@ -19,7 +26,7 @@
     <!-- Shipment Manager group -->
     <record id="group_shipment_manager" model="res.groups">
         <field name="name">Shipment Manager</field>
-        <field name="category_id" ref="module_category_freight_shipment"/>
+        <field name="privilege_id" ref="privilege_freight_shipment"/>
         <field name="implied_ids" eval="[(4, ref('group_shipment_user'))]"/>
         <field name="comment">Full access to all freight shipment features, including
             managing shipment types.</field>
