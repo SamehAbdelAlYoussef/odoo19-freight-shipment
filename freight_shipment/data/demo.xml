@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Demo Shipment Types -->
+    <record id="shipment_type_road" model="shipment.type">
+        <field name="name">Road Freight</field>
+        <field name="code">ROAD</field>
+        <field name="category">road</field>
+    </record>
+
+    <record id="shipment_type_air" model="shipment.type">
+        <field name="name">Air Freight</field>
+        <field name="code">AIR</field>
+        <field name="category">air</field>
+    </record>
+
+    <record id="shipment_type_ocean" model="shipment.type">
+        <field name="name">Ocean Freight</field>
+        <field name="code">OCEAN</field>
+        <field name="category">ocean</field>
+    </record>
+
+    <record id="shipment_type_parcel" model="shipment.type">
+        <field name="name">Parcel Service</field>
+        <field name="code">PARCEL</field>
+        <field name="category">parcel</field>
+    </record>
+
+    <!-- Demo Shipment Request -->
+    <record id="shipment_request_demo_1" model="shipment.request">
+        <field name="reference">SHP/2026/00001</field>
+        <field name="customer_id" ref="base.res_partner_2"/>
+        <field name="shipment_type_id" ref="shipment_type_road"/>
+        <field name="origin">Warehouse A, Cairo</field>
+        <field name="destination">Retail Store B, Alexandria</field>
+        <field name="requested_pickup_date" eval="(DateTime.today() + timedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="requested_delivery_date" eval="(DateTime.today() + timedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="state">draft</field>
+    </record>
+
+    <!-- Demo Cargo Items for the demo shipment -->
+    <record id="cargo_item_demo_1" model="shipment.cargo.item">
+        <field name="shipment_request_id" ref="shipment_request_demo_1"/>
+        <field name="description">Electronics — Laptops</field>
+        <field name="quantity">10</field>
+        <field name="weight" eval="25.0"/>
+        <field name="volume" eval="0.5"/>
+    </record>
+
+    <record id="cargo_item_demo_2" model="shipment.cargo.item">
+        <field name="shipment_request_id" ref="shipment_request_demo_1"/>
+        <field name="description">Office Supplies — Paper Boxes</field>
+        <field name="quantity">50</field>
+        <field name="weight" eval="75.0"/>
+        <field name="volume" eval="2.0"/>
+    </record>
+</odoo>
