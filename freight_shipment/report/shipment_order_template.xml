@@ -1,18 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Single-document template: called once per record with `doc` in context -->
+    <!-- Document template: one per record, wraps content in external_layout -->
     <template id="report_shipment_order_document">
         <t t-call="web.external_layout">
             <div class="page">
-                <!-- Header -->
                 <div class="text-center mb-4">
                     <h2>Shipment Order</h2>
-                    <h3>
-                        <span t-field="doc.reference"/>
-                    </h3>
+                    <h3><span t-field="doc.reference"/></h3>
                 </div>
-
-                <!-- Customer & Type Info -->
                 <div class="row mb-4">
                     <div class="col-6">
                         <strong>Customer:</strong>
@@ -23,8 +18,6 @@
                         <p t-field="doc.shipment_type_id"/>
                     </div>
                 </div>
-
-                <!-- Route Info -->
                 <div class="row mb-4">
                     <div class="col-6">
                         <strong>Origin:</strong>
@@ -35,8 +28,6 @@
                         <p t-field="doc.destination"/>
                     </div>
                 </div>
-
-                <!-- Dates -->
                 <div class="row mb-4">
                     <div class="col-6">
                         <strong>Requested Pickup Date:</strong>
@@ -47,8 +38,6 @@
                         <p t-field="doc.requested_delivery_date"/>
                     </div>
                 </div>
-
-                <!-- Cargo Items Table -->
                 <table class="table table-bordered o_table mb-4">
                     <thead>
                         <tr>
@@ -69,28 +58,20 @@
                         </t>
                     </tbody>
                 </table>
-
-                <!-- Totals -->
                 <div class="row">
                     <div class="col-6 float-end">
                         <table class="table table-bordered">
                             <tr>
                                 <th>Total Weight:</th>
-                                <td class="text-end">
-                                    <span t-field="doc.total_weight"/> kg
-                                </td>
+                                <td class="text-end"><span t-field="doc.total_weight"/> kg</td>
                             </tr>
                             <tr>
                                 <th>Total Volume:</th>
-                                <td class="text-end">
-                                    <span t-field="doc.total_volume"/> m³
-                                </td>
+                                <td class="text-end"><span t-field="doc.total_volume"/> m³</td>
                             </tr>
                         </table>
                     </div>
                 </div>
-
-                <!-- Status -->
                 <div class="row mt-4">
                     <div class="col-12">
                         <strong>Status:</strong>
@@ -101,7 +82,7 @@
         </t>
     </template>
 
-    <!-- Wrapper: iterates over records, calls document template per record -->
+    <!-- Main entry point -->
     <template id="report_shipment_order">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
