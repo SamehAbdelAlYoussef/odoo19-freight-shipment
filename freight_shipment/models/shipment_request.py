@@ -15,6 +15,12 @@ class ShipmentRequest(models.Model):
         copy=False,
         default='New',
     )
+    user_id = fields.Many2one(
+        'res.users',
+        string='Responsible',
+        default=lambda self: self.env.user,
+        tracking=True,
+    )
     customer_id = fields.Many2one(
         'res.partner',
         string='Customer',
