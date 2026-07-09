@@ -187,3 +187,6 @@ enables independent access control (Managers manage types, Users create
 shipments), and follows the standard Odoo header/line pattern used throughout
 the framework (sale.order/sale.order.line, purchase.order/purchase.order.line,
 etc.).
+
+
+### If the business later needs a configurable delivery pipeline (custom stages per shipment type), the state field could be replaced with a shipment.stage model similar to crm.stage. This was intentionally avoided here since the current lifecycle is a fixed 4-step business process, and a selection field is simpler and safer.
