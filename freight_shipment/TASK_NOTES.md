@@ -56,6 +56,10 @@ track them through a delivery lifecycle, and print shipment order PDFs for drive
 8. **Menu Structure** — Top-level "Freight" menu with "Shipment Requests" and
    "Configuration → Shipment Types" sub-menus.
 
+9. **Arabic Translation** — Full `ar.po` translation file at `i18n/ar.po` with
+   89 strings translated to Arabic covering all models, fields, selection values,
+   buttons, filters, error messages, chatter posts, report labels, and help text.
+
 ### Out of scope (Future Ideas)
 
 - **Pricing / Rating**: Cost calculation per shipment based on weight, distance,
