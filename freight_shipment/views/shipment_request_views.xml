@@ -7,7 +7,7 @@
         <field name="name">shipment.request.list</field>
         <field name="model">shipment.request</field>
         <field name="arch" type="xml">
-            <list decoration-info="state == 'draft'"
+            <list decoration-muted="state == 'draft'"
                   decoration-warning="state == 'with_courier'"
                   decoration-success="state == 'delivered'"
                   decoration-danger="state == 'cancelled'">
@@ -20,7 +20,12 @@
                 <field name="requested_delivery_date"/>
                 <field name="total_weight" string="Weight (kg)"/>
                 <field name="total_volume" string="Volume (m³)"/>
-                <field name="state" widget="badge"/>
+               <field name="state" widget="badge"
+                   decoration-muted="state == 'draft'"
+                   decoration-warning="state == 'with_courier'"
+                   decoration-primary="state == 'on_the_way'"
+                   decoration-success="state == 'delivered'"
+                   decoration-danger="state == 'cancelled'"/>
             </list>
         </field>
     </record>
@@ -69,6 +74,16 @@
                             <div class="col-12 text-muted small">
                                 Weight: <span t-out="record.total_weight.value"/> kg
                                 | Volume: <span t-out="record.total_volume.value"/> m³
+                            </div>
+                        </div>
+                        <div class="row mt-1">
+                            <div class="col-12">
+                                <field name="state" widget="badge"
+                                       decoration-muted="state == 'draft'"
+                                       decoration-warning="state == 'with_courier'"
+                                       decoration-primary="state == 'on_the_way'"
+                                       decoration-success="state == 'delivered'"
+                                       decoration-danger="state == 'cancelled'"/>
                             </div>
                         </div>
                     </t>
