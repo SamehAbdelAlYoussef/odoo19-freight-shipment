@@ -60,7 +60,7 @@
                                 </div>
                                 <div>
                                     <t t-out="record.origin.value"/>
-                                    <i class="fa fa-long-arrow-right mx-2"/>
+                                    <i class="fa fa-long-arrow-right mx-2" title="to"/>
                                     <t t-out="record.destination.value"/>
                                 </div>
                                 <div class="text-muted small">
