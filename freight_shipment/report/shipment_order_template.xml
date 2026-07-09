@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_shipment_order">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <h2>Shipment Order</h2>
+                    <h3>
+                        <t t-out="doc.reference"/>
+                    </h3>
+                </div>
+
+                <!-- Customer & Type Info -->
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <strong>Customer:</strong>
+                        <p t-out="doc.customer_id.display_name"/>
+                    </div>
+                    <div class="col-6">
+                        <strong>Shipment Type:</strong>
+                        <p t-out="doc.shipment_type_id.display_name"/>
+                    </div>
+                </div>
+
+                <!-- Route Info -->
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <strong>Origin:</strong>
+                        <p t-out="doc.origin"/>
+                    </div>
+                    <div class="col-6">
+                        <strong>Destination:</strong>
+                        <p t-out="doc.destination"/>
+                    </div>
+                </div>
+
+                <!-- Dates -->
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <strong>Requested Pickup Date:</strong>
+                        <p t-out="doc.requested_pickup_date"/>
+                    </div>
+                    <div class="col-6">
+                        <strong>Requested Delivery Date:</strong>
+                        <p t-out="doc.requested_delivery_date"/>
+                    </div>
+                </div>
+
+                <!-- Cargo Items Table -->
+                <table class="table table-bordered o_table mb-4">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th class="text-right">Quantity</th>
+                            <th class="text-right">Weight (kg)</th>
+                            <th class="text-right">Volume (m³)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="doc.cargo_item_ids" t-as="line">
+                            <tr>
+                                <td t-out="line.description"/>
+                                <td class="text-right" t-out="line.quantity"/>
+                                <td class="text-right" t-out="line.weight"/>
+                                <td class="text-right" t-out="line.volume"/>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Totals -->
+                <div class="row">
+                    <div class="col-6 pull-right">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Total Weight:</th>
+                                <td class="text-right">
+                                    <t t-out="doc.total_weight"/> kg
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Total Volume:</th>
+                                <td class="text-right">
+                                    <t t-out="doc.total_volume"/> m³
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <strong>Status:</strong>
+                        <t t-out="dict(doc._fields['state'].selection).get(doc.state, doc.state)"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
