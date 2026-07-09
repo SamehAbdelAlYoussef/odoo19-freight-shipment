@@ -89,6 +89,47 @@ track them through a delivery lifecycle, and print shipment order PDFs for drive
   `invisible="state != 'draft'"` instead of the legacy `attrs`/`states`
   attributes.
 
+### Odoo 19 compatibility issues encountered and resolved
+
+1. **`res.groups` no longer has `category_id`**: In Odoo 19, groups use an
+   intermediate `privilege_id` field (→ `res.groups.privilege` → `category_id`
+   → `ir.module.category`). Fixed by creating a `res.groups.privilege` record
+   and referencing it via `privilege_id` instead of the old `category_id`.
+
+2. **Search views: `<group expand="0">` removed**: Odoo 19 search views no
+   longer support wrapping group-by filters in `<group expand="0">`. Filters
+   must be placed directly inside `<search>` with `<separator/>` tags between
+   filter groups.
+
+3. **Kanban template name changed**: Odoo 19 uses `<t t-name="card">` for
+   kanban card templates (not `kanban-box` or `kanban-card` from older
+   versions). Also requires Bootstrap 5 classes (`row`, `col-*`) instead of
+   legacy `oe_kanban_*` CSS classes.
+
+4. **Kanban `<i>` tag requires `title`**: Odoo 19 enforces accessibility — any
+   `<i>` tag with Font Awesome classes must have a `title` attribute.
+
+5. **PDF report: `t-field` not allowed on `<td>`**: QWeb `t-field` directives
+   cannot be placed directly on `<td>` elements. Must wrap in a child
+   `<span t-field="..."/>`.
+
+6. **PDF report: single `web.external_layout` per report**: For multi-record
+   prints with unpatched QT, `web.external_layout` must be called ONCE with the
+   `t-foreach` loop INSIDE it (not wrapping it). This produces a single
+   `<div class="article">` → single body → avoids wkhtmltopdf "multiple
+   documents" error. Page breaks between records use
+   `<p style="page-break-after: always;"/>`. The `o` variable for layout
+   metadata is pre-set via `t-set="o" t-value="docs[:1]"`.
+
+7. **PDF report: `web.html_container` required**: Wrapping the template in
+   `web.html_container` (which calls `web.report_layout`) is necessary to
+   provide the `<main>` element that `_prepare_html` expects when extracting
+   report bodies, headers, and footers.
+
+8. **`print_report_name` format**: Odoo 19 uses Python expression format
+   `'Shipment Order - %s' % (object.reference)` rather than the old
+   `(object.reference or 'Shipment') + ' - Shipment Order'` pattern.
+
 - **Push authentication**: GitHub push failed during development due to missing
   credentials in this environment. All commits are local and can be pushed after
   configuring a personal access token or SSH key.
