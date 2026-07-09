@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top-level menu: Freight -->
+    <menuitem id="menu_freight_root"
+              name="Freight"
+              sequence="70"
+              web_icon="freight_shipment,static/description/icon.png"/>
+
+    <!-- Shipment Requests menu item -->
+    <menuitem id="menu_shipment_request"
+              name="Shipment Requests"
+              parent="menu_freight_root"
+              action="action_shipment_request"
+              sequence="10"/>
+
+    <!-- Configuration sub-menu -->
+    <menuitem id="menu_freight_configuration"
+              name="Configuration"
+              parent="menu_freight_root"
+              sequence="90"
+              groups="freight_shipment.group_shipment_manager"/>
+
+    <!-- Shipment Types (under Configuration) -->
+    <menuitem id="menu_shipment_type"
+              name="Shipment Types"
+              parent="menu_freight_configuration"
+              action="action_shipment_type"
+              sequence="10"/>
+</odoo>
