@@ -1,0 +1,487 @@
+# Translation of Freight Shipment Management module into Arabic.
+# This file contains the translation of the following modules:
+#   * freight_shipment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-09 17:30+0000\n"
+"PO-Revision-Date: 2026-07-09 17:30+0000\n"
+"Last-Translator: Sameh <sameh@noptechs.com>\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: freight_shipment
+#: model:ir.module.module,description:freight_shipment.module_meta_information
+msgid "Freight Shipment Management"
+msgstr "إدارة شحنات النقل"
+
+#. module: freight_shipment
+#: model:ir.model,name:freight_shipment.model_shipment_type
+msgid "Shipment Type"
+msgstr "نوع الشحنة"
+
+#. module: freight_shipment
+#: model:ir.model,name:freight_shipment.model_shipment_request
+msgid "Shipment Request"
+msgstr "طلب شحنة"
+
+#. module: freight_shipment
+#: model:ir.model,name:freight_shipment.model_shipment_cargo_item
+msgid "Shipment Cargo Item"
+msgstr "بند حمولة الشحنة"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_type__name
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_cargo_item__description
+msgid "Name"
+msgstr "الاسم"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_type__code
+msgid "Code"
+msgstr "الكود"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_type__category
+msgid "Category"
+msgstr "الفئة"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_type__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_request__reference
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_request__user_id
+msgid "Responsible"
+msgstr "المسؤول"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_request__customer_id
+msgid "Customer"
+msgstr "العميل"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_request__shipment_type_id
+msgid "Shipment Type"
+msgstr "نوع الشحنة"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_request__origin
+msgid "Origin"
+msgstr "نقطة الانطلاق"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_request__destination
+msgid "Destination"
+msgstr "الوجهة"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_request__requested_pickup_date
+msgid "Requested Pickup Date"
+msgstr "تاريخ الاستلام المطلوب"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_request__requested_delivery_date
+msgid "Requested Delivery Date"
+msgstr "تاريخ التسليم المطلوب"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_request__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_request__cargo_item_ids
+msgid "Cargo Items"
+msgstr "بنود الحمولة"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_request__total_weight
+msgid "Total Weight (kg)"
+msgstr "الوزن الإجمالي (كجم)"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_request__total_volume
+msgid "Total Volume (m³)"
+msgstr "الحجم الإجمالي (م³)"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_cargo_item__shipment_request_id
+msgid "Shipment Request"
+msgstr "طلب الشحنة"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_cargo_item__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_cargo_item__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_cargo_item__weight
+msgid "Weight (kg)"
+msgstr "الوزن (كجم)"
+
+#. module: freight_shipment
+#: model:ir.model.fields,field_description:freight_shipment.field_shipment_cargo_item__volume
+msgid "Volume (m³)"
+msgstr "الحجم (م³)"
+
+#. module: freight_shipment
+#: model:ir.model.fields.selection,name:freight_shipment.selection__shipment_type__category__road
+msgid "Road"
+msgstr "بري"
+
+#. module: freight_shipment
+#: model:ir.model.fields.selection,name:freight_shipment.selection__shipment_type__category__air
+msgid "Air"
+msgstr "جوي"
+
+#. module: freight_shipment
+#: model:ir.model.fields.selection,name:freight_shipment.selection__shipment_type__category__ocean
+msgid "Ocean"
+msgstr "بحري"
+
+#. module: freight_shipment
+#: model:ir.model.fields.selection,name:freight_shipment.selection__shipment_type__category__parcel
+msgid "Parcel"
+msgstr "طرود"
+
+#. module: freight_shipment
+#: model:ir.model.fields.selection,name:freight_shipment.selection__shipment_type__category__other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: freight_shipment
+#: model:ir.model.fields.selection,name:freight_shipment.selection__shipment_request__state__draft
+msgid "Preparing"
+msgstr "قيد التحضير"
+
+#. module: freight_shipment
+#: model:ir.model.fields.selection,name:freight_shipment.selection__shipment_request__state__with_courier
+msgid "With Courier"
+msgstr "مع المندوب"
+
+#. module: freight_shipment
+#: model:ir.model.fields.selection,name:freight_shipment.selection__shipment_request__state__on_the_way
+msgid "On the Way"
+msgstr "في الطريق"
+
+#. module: freight_shipment
+#: model:ir.model.fields.selection,name:freight_shipment.selection__shipment_request__state__delivered
+msgid "Delivered"
+msgstr "تم التسليم"
+
+#. module: freight_shipment
+#: model:ir.model.fields.selection,name:freight_shipment.selection__shipment_request__state__cancelled
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: freight_shipment
+#: model:ir.actions.act_window,name:freight_shipment.action_shipment_type
+#: model:ir.ui.menu,name:freight_shipment.menu_shipment_type
+msgid "Shipment Types"
+msgstr "أنواع الشحنات"
+
+#. module: freight_shipment
+#: model:ir.actions.act_window,name:freight_shipment.action_shipment_request
+#: model:ir.ui.menu,name:freight_shipment.menu_shipment_request
+msgid "Shipment Requests"
+msgstr "طلبات الشحن"
+
+#. module: freight_shipment
+#: model:ir.ui.menu,name:freight_shipment.menu_freight_root
+msgid "Freight"
+msgstr "الشحن"
+
+#. module: freight_shipment
+#: model:ir.ui.menu,name:freight_shipment.menu_freight_configuration
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: freight_shipment
+#: model:ir.actions.report,name:freight_shipment.action_report_shipment_order
+msgid "Shipment Order"
+msgstr "أمر شحنة"
+
+#. module: freight_shipment
+#: model:res.groups,name:freight_shipment.group_shipment_user
+msgid "Shipment User"
+msgstr "مستخدم الشحن"
+
+#. module: freight_shipment
+#: model:res.groups,name:freight_shipment.group_shipment_manager
+msgid "Shipment Manager"
+msgstr "مدير الشحن"
+
+#. module: freight_shipment
+#: model:res.groups,comment:freight_shipment.group_shipment_user
+msgid "Can create, edit, and delete shipment requests and cargo items. Read-only access to shipment types."
+msgstr "يمكنه إنشاء وتعديل وحذف طلبات الشحن وبنود الحمولة. وصول للقراءة فقط لأنواع الشحنات."
+
+#. module: freight_shipment
+#: model:res.groups,comment:freight_shipment.group_shipment_manager
+msgid "Full access to all freight shipment features, including managing shipment types."
+msgstr "وصول كامل لجميع ميزات الشحن، بما في ذلك إدارة أنواع الشحنات."
+
+#. module: freight_shipment
+#: model:ir.module.category,name:freight_shipment.module_category_freight_shipment
+msgid "Freight Shipment"
+msgstr "شحن النقل"
+
+#. module: freight_shipment
+#: model:res.groups.privilege,name:freight_shipment.privilege_freight_shipment
+msgid "Freight Shipment"
+msgstr "شحن النقل"
+
+#. module: freight_shipment
+#: model:ir.sequence,name:freight_shipment.seq_shipment_request
+msgid "Shipment Request"
+msgstr "طلب شحنة"
+
+#. module: freight_shipment
+#: code:addons/freight_shipment/models/shipment_request.py:0
+#, python-format
+msgid "Only shipments in \"Preparing\" status can be confirmed with a courier."
+msgstr "فقط الشحنات في حالة \"قيد التحضير\" يمكن تأكيدها مع المندوب."
+
+#. module: freight_shipment
+#: code:addons/freight_shipment/models/shipment_request.py:0
+#, python-format
+msgid ""
+"You cannot send a shipment with a courier while it has no cargo items. "
+"Please add at least one cargo line before confirming the courier."
+msgstr ""
+"لا يمكنك إرسال شحنة مع مندوب وهي لا تحتوي على بنود حمولة. "
+"يرجى إضافة بند حمولة واحد على الأقل قبل تأكيد المندوب."
+
+#. module: freight_shipment
+#: code:addons/freight_shipment/models/shipment_request.py:0
+#, python-format
+msgid "Only shipments in \"With Courier\" status can start transit."
+msgstr "فقط الشحنات في حالة \"مع المندوب\" يمكنها بدء الرحلة."
+
+#. module: freight_shipment
+#: code:addons/freight_shipment/models/shipment_request.py:0
+#, python-format
+msgid "Only shipments in \"On the Way\" status can be marked as delivered."
+msgstr "فقط الشحنات في حالة \"في الطريق\" يمكن تعليمها كمُسلّمة."
+
+#. module: freight_shipment
+#: code:addons/freight_shipment/models/shipment_request.py:0
+#, python-format
+msgid "Only cancelled or delivered shipments can be reset to draft."
+msgstr "فقط الشحنات الملغية أو المُسلّمة يمكن إعادتها إلى حالة التحضير."
+
+#. module: freight_shipment
+#: code:addons/freight_shipment/models/shipment_request.py:0
+#, python-format
+msgid "A delivered shipment cannot be cancelled."
+msgstr "لا يمكن إلغاء شحنة تم تسليمها."
+
+#. module: freight_shipment
+#: code:addons/freight_shipment/models/shipment_request.py:0
+#, python-format
+msgid "Shipment confirmed with courier."
+msgstr "تم تأكيد الشحنة مع المندوب."
+
+#. module: freight_shipment
+#: code:addons/freight_shipment/models/shipment_request.py:0
+#, python-format
+msgid "Shipment is now in transit."
+msgstr "الشحنة في الطريق الآن."
+
+#. module: freight_shipment
+#: code:addons/freight_shipment/models/shipment_request.py:0
+#, python-format
+msgid "Shipment has been delivered."
+msgstr "تم تسليم الشحنة."
+
+#. module: freight_shipment
+#: code:addons/freight_shipment/models/shipment_request.py:0
+#, python-format
+msgid "Shipment reset to draft."
+msgstr "تمت إعادة الشحنة إلى حالة التحضير."
+
+#. module: freight_shipment
+#: code:addons/freight_shipment/models/shipment_request.py:0
+#, python-format
+msgid "Shipment has been cancelled."
+msgstr "تم إلغاء الشحنة."
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_type_form
+msgid "e.g. Road Freight"
+msgstr "مثال: شحن بري"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_type_form
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_type_search
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_request_form
+msgid "Confirm Courier"
+msgstr "تأكيد المندوب"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_request_form
+msgid "Start Transit"
+msgstr "بدء الرحلة"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_request_form
+msgid "Mark Delivered"
+msgstr "تعليم كمُسلّم"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_request_form
+msgid "Reset to Draft"
+msgstr "إعادة للتحضير"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_request_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_request_search
+msgid "Draft"
+msgstr "قيد التحضير"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_request_search
+msgid "My Shipments"
+msgstr "شحناتي"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_type_search filter
+msgid "Archived"
+msgstr "المؤرشفة"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_type_search filter
+msgid "Category"
+msgstr "الفئة"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order
+msgid "Shipment Order"
+msgstr "أمر شحنة"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Customer:"
+msgstr "العميل:"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Shipment Type:"
+msgstr "نوع الشحنة:"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Origin:"
+msgstr "نقطة الانطلاق:"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Destination:"
+msgstr "الوجهة:"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Requested Pickup Date:"
+msgstr "تاريخ الاستلام المطلوب:"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Requested Delivery Date:"
+msgstr "تاريخ التسليم المطلوب:"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Description"
+msgstr "الوصف"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Weight (kg)"
+msgstr "الوزن (كجم)"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Volume (m³)"
+msgstr "الحجم (م³)"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Total Weight:"
+msgstr "الوزن الإجمالي:"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Total Volume:"
+msgstr "الحجم الإجمالي:"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.report_shipment_order_document
+msgid "Status:"
+msgstr "الحالة:"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_type_list help
+msgid ""
+"Add a new shipment type\n"
+"            "
+msgstr "أضف نوع شحنة جديد"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_type_list help
+msgid ""
+"Define the types of shipments your logistics team handles, "
+"such as Road, Air, Ocean, or Parcel."
+msgstr ""
+"قم بتعريف أنواع الشحنات التي يتعامل معها فريق اللوجستيات، "
+"مثل البري والجوي والبحري والطرود."
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_request_list help
+msgid ""
+"Create your first shipment request\n"
+"            "
+msgstr "أنشئ أول طلب شحنة"
+
+#. module: freight_shipment
+#: model_terms:ir.ui.view,arch_db:freight_shipment.view_shipment_request_list help
+msgid ""
+"Register freight shipments and track them through the "
+"delivery lifecycle from preparation to final delivery."
+msgstr ""
+"سجّل شحنات النقل وتابعها خلال دورة حياة التسليم "
+"من التحضير وحتى التسليم النهائي."
