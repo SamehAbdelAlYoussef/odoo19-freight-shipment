@@ -1,85 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="report_shipment_order">
+        <!-- Set o from the first record so external_layout has metadata -->
+        <t t-set="o" t-value="docs[:1]"/>
         <t t-call="web.html_container">
-            <t t-set="doc" t-value="docs"/>
             <t t-call="web.external_layout">
-                <div class="page">
-                    <div class="text-center mb-4">
-                        <h2>Shipment Order</h2>
-                        <h3><span t-field="doc.reference"/></h3>
-                    </div>
-                    <div class="row mb-4">
-                        <div class="col-6">
-                            <strong>Customer:</strong>
-                            <p t-field="doc.customer_id"/>
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+                        <div class="text-center mb-4">
+                            <h2>Shipment Order</h2>
+                            <h3><span t-field="doc.reference"/></h3>
                         </div>
-                        <div class="col-6">
-                            <strong>Shipment Type:</strong>
-                            <p t-field="doc.shipment_type_id"/>
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <strong>Customer:</strong>
+                                <p t-field="doc.customer_id"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Shipment Type:</strong>
+                                <p t-field="doc.shipment_type_id"/>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row mb-4">
-                        <div class="col-6">
-                            <strong>Origin:</strong>
-                            <p t-field="doc.origin"/>
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <strong>Origin:</strong>
+                                <p t-field="doc.origin"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Destination:</strong>
+                                <p t-field="doc.destination"/>
+                            </div>
                         </div>
-                        <div class="col-6">
-                            <strong>Destination:</strong>
-                            <p t-field="doc.destination"/>
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <strong>Requested Pickup Date:</strong>
+                                <p t-field="doc.requested_pickup_date"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Requested Delivery Date:</strong>
+                                <p t-field="doc.requested_delivery_date"/>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row mb-4">
-                        <div class="col-6">
-                            <strong>Requested Pickup Date:</strong>
-                            <p t-field="doc.requested_pickup_date"/>
-                        </div>
-                        <div class="col-6">
-                            <strong>Requested Delivery Date:</strong>
-                            <p t-field="doc.requested_delivery_date"/>
-                        </div>
-                    </div>
-                    <table class="table table-bordered o_table mb-4">
-                        <thead>
-                            <tr>
-                                <th>Description</th>
-                                <th class="text-end">Quantity</th>
-                                <th class="text-end">Weight (kg)</th>
-                                <th class="text-end">Volume (m³)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <t t-foreach="doc.cargo_item_ids" t-as="line">
+                        <table class="table table-bordered o_table mb-4">
+                            <thead>
                                 <tr>
-                                    <td><span t-field="line.description"/></td>
-                                    <td class="text-end"><span t-field="line.quantity"/></td>
-                                    <td class="text-end"><span t-field="line.weight"/></td>
-                                    <td class="text-end"><span t-field="line.volume"/></td>
+                                    <th>Description</th>
+                                    <th class="text-end">Quantity</th>
+                                    <th class="text-end">Weight (kg)</th>
+                                    <th class="text-end">Volume (m³)</th>
                                 </tr>
-                            </t>
-                        </tbody>
-                    </table>
-                    <div class="row">
-                        <div class="col-6 float-end">
-                            <table class="table table-bordered">
-                                <tr>
-                                    <th>Total Weight:</th>
-                                    <td class="text-end"><span t-field="doc.total_weight"/> kg</td>
-                                </tr>
-                                <tr>
-                                    <th>Total Volume:</th>
-                                    <td class="text-end"><span t-field="doc.total_volume"/> m³</td>
-                                </tr>
-                            </table>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.cargo_item_ids" t-as="line">
+                                    <tr>
+                                        <td><span t-field="line.description"/></td>
+                                        <td class="text-end"><span t-field="line.quantity"/></td>
+                                        <td class="text-end"><span t-field="line.weight"/></td>
+                                        <td class="text-end"><span t-field="line.volume"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="col-6 float-end">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <th>Total Weight:</th>
+                                        <td class="text-end"><span t-field="doc.total_weight"/> kg</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Total Volume:</th>
+                                        <td class="text-end"><span t-field="doc.total_volume"/> m³</td>
+                                    </tr>
+                                </table>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row mt-4">
-                        <div class="col-12">
-                            <strong>Status:</strong>
-                            <span t-field="doc.state"/>
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <strong>Status:</strong>
+                                <span t-field="doc.state"/>
+                            </div>
                         </div>
+                        <!-- Page break between records -->
+                        <p style="page-break-after: always;"/>
                     </div>
-                </div>
+                </t>
             </t>
         </t>
     </template>
